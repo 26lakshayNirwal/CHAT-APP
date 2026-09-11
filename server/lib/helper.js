@@ -6,7 +6,9 @@ export const getOtherMember =(members,userId)=>
 
 
 export const getSockets = (users =[])=>{
-     const sockets = users.map((user)=>userSocketIDs.get(user.toString()));
+     const sockets = users
+          .map((user)=>userSocketIDs.get(user.toString()))
+          .filter(Boolean);
 
      return sockets;
 }

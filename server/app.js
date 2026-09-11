@@ -151,7 +151,9 @@ io.on("connection",(socket)=>{
 
   socket.on("disconnect",()=>{
    // console.log("user disconnected");
-    userSocketIDs.delete(user._id.toString());
+    if (userSocketIDs.get(user._id.toString()) === socket.id) {
+      userSocketIDs.delete(user._id.toString());
+    }
     onlineUsers.delete(user._id.toString());
     socket.broadcast.emit(ONLINE_USERS,Array.from(onlineUsers));
   })
